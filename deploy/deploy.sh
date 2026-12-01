@@ -30,9 +30,31 @@ SET=tm2-tx-v1
 MAN=vectors/v1/MANIFEST.json
 
 tx() { # gnokey maketx <args...>, passphrase on stdin, output without key material
-  "$GNOKEY" maketx "$@" -gas-fee "${FEE:-2000000ugnot}" -gas-wanted "${GAS:-20000000}" \
-    -broadcast -chainid "$CHAIN" -remote "$REMOTE" -home "$KEYDIR/keys" \
-    -insecure-password-stdin "$KEY" < "$KEYDIR/password"
+  # The public RPC balances across several nodes, and one can be a block
+  # behind the one that took the last tx. gnokey simulates before it
+  # broadcasts, so a failed simulation sent nothing and is safe to retry.
+  local out
+  for attempt in 1 2 3 4 5; do
+    out=$("$GNOKEY" maketx "$@" -gas-fee "${FEE:-2000000ugnot}" -gas-wanted "${GAS:-20000000}" \
+      -broadcast -chainid "$CHAIN" -remote "$REMOTE" -home "$KEYDIR/keys" \
+      -insecure-password-stdin "$KEY" < "$KEYDIR/password" 2>&1) && { echo "$out"; return 0; }
+    echo "$out" | grep -q "simulation" || { echo "$out"; return 1; }
+    echo "simulation failed (attempt $attempt), retrying in 10s"; sleep 10
+  done
+  echo "$out"; return 1
+}
+
+wait_visible() { # wait until every node behind the RPC serves the package
+  local ok=0
+  for i in $(seq 1 60); do
+    if "$GNOKEY" query vm/qfile -data "$1" -remote "$REMOTE" 2>/dev/null | grep -q gnomod.toml; then
+      ok=$((ok + 1)); [ $ok -ge 6 ] && return 0
+    else
+      ok=0
+    fi
+    sleep 2
+  done
+  echo "$1 is not visible on the RPC"; return 1
 }
 json() { python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(eval(sys.argv[2], {'d': d}))" "$@"; }
 
@@ -43,8 +65,11 @@ for step in $STEPS; do
       "$GNOKEY" query "auth/accounts/$ADDR" -remote "$REMOTE" | grep -E '"coins"|"sequence"' || true ;;
     addpkg)
       FEE=2000000ugnot GAS=150000000 tx addpkg -pkgpath "$PKG" -pkgdir gno/p/signdoc
-      FEE=2000000ugnot GAS=150000000 tx addpkg -pkgpath "$REALM" -pkgdir gno/r/conformance ;;
+      wait_visible "$PKG"
+      FEE=2000000ugnot GAS=150000000 tx addpkg -pkgpath "$REALM" -pkgdir gno/r/conformance
+      wait_visible "$REALM" ;;
     register)
+      wait_visible "$REALM"
       tx call -pkgpath "$REALM" -func RegisterSet -args "$SET" -args "$(json $MAN "d['sha256']")" \
         -args "$(json $MAN "d['vectors']")" -args "$(json $MAN "d['reference']")" \
         -args "https://github.com/zachsplat/tm2-conformance/tree/main/vectors/v1"

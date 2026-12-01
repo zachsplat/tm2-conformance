@@ -10,7 +10,7 @@ This repository is that test set:
 - **A checker** that judges a client's output the way a v1.8.0 node does: decode, UTF-8, `ValidateBasic`, canonical encoding, signature over either payload rendering, and "is this the transaction the vector describes".
 - **Adapters** for the Go client (`gnoclient`) and the JavaScript clients (`@gnolang/gno-js-client` with `@gnolang/tm2-js-client`, 4.0.0 and 3.1.0), through both their low-level signing call and their high-level wallet methods.
 - **A Gno package**, `signdoc`, that renders the sign payload on chain, and is tested with `gno test` against the same vectors.
-- **A Gno realm**, `conformance`, for the gno.land testnet, that registers vector sets by sha256 and records client results by who submitted them.
+- **A Gno realm**, `conformance`, deployed on the gno.land testnet, that registers vector sets by sha256 and records client results by who submitted them.
 
 The first run found a bug in the current JavaScript client: see [Findings](#findings).
 
@@ -37,12 +37,12 @@ Write-ups, the reproduction and a drafted upstream issue: [docs/FINDINGS.md](doc
 
 ## On chain
 
-For the gno.land testnet (Onyx, chain `onyx-1`), from `g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl`:
+Deployed on the gno.land testnet (Onyx, chain `onyx-1`) from `g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl`:
 
 - realm `gno.land/r/g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl/conformance`: https://onyx.testnets.gno.land/r/g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl/conformance
-- package `gno.land/p/g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl/signdoc`
+- package `gno.land/p/g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl/signdoc`: https://onyx.testnets.gno.land/p/g1vyc2jesk5sw3j746630mw4du9cz7g2c0mmzpdl/signdoc
 
-Status: waiting on testnet funds. The full deploy (`deploy/deploy.sh`: both addpkg transactions, the registration and the results) has run end to end on a local gno.land v1.8.0 node.
+Status: deployed on 2026-12-01. The package was added at block 1557007, the realm at block 1557008, the vector set `tm2-tx-v1` was registered at block 1557045 with its 9 group hashes, and the 5 results in `reports/` were submitted at blocks 1557055 to 1557059.
 
 The realm's home page lists the registered set (`tm2-tx-v1`, by the sha256 in `vectors/v1/MANIFEST.json`) and the results submitted for it. Its `:payload` page shows, rendered on chain by `signdoc`, the exact payload a wallet signs to submit a result.
 
