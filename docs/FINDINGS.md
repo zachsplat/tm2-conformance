@@ -30,7 +30,7 @@ gno-js-client's `MemPackage` type accepts it (`type?: Any`) and encodes it corre
 
 The signed bytes differ from what the node verifies, so the node refuses the tx with `signature verification failed`. `deployPackage`, `executePackage` and `signTransaction` are all affected whenever `type` is set; the `info` field goes through the same path (the node refuses a non-nil `info` anyway).
 
-Reproduced on a live node with `demo/live-run.mjs` (the same MsgRun through `executePackage`, without and with the type):
+Reproduced on a local gno v1.8.0 node with `demo/live-run.mjs` (the same MsgRun through `executePackage`, without and with the type):
 
 ```
 1. executePackage, package type unset:
@@ -39,6 +39,8 @@ Reproduced on a live node with `demo/live-run.mjs` (the same MsgRun through `exe
 2. executePackage, package type MPUserProd (what gnokey run sets):
   refused: UnauthorizedError: signature verification failed; verify correct account, sequence, and chain-id
 ```
+
+On the Onyx testnet only allowlisted addresses may send MsgRun (`gnokey query params/vm:p:run_submitters`), so there the first transaction is also refused, with "not authorized to send MsgRun". That check runs after signature verification: the first transaction passes the signature check and the second does not.
 
 Workaround for callers: leave `type` unset. A fix in the client would render `type` and `info` as amino JSON (`{"@type": type_url, "value": <decoded value>}`) in `decodeTxMessages`, as it already does for session public keys.
 
