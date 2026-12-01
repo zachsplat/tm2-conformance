@@ -1,0 +1,128 @@
+1
+00:00:00,500 --> 00:00:04,850
+Gno wallets don't sign the bytes they send.
+
+2
+00:00:05,000 --> 00:00:09,850
+They build a JSON document, sort it, escape it the way Go does, and sign that.
+
+3
+00:00:10,000 --> 00:00:14,150
+The node rebuilds the same document and checks the signature.
+
+4
+00:00:14,300 --> 00:00:18,150
+One byte off, and the node says unauthorized.
+
+5
+00:00:18,300 --> 00:00:24,850
+Since gno 1.8, the node also refuses any transaction that isn't encoded in exactly one canonical way.
+
+6
+00:00:25,000 --> 00:00:29,700
+tm2-conformance is a shared test set for getting both right.
+
+7
+00:00:30,500 --> 00:00:36,350
+Each vector is a transaction plus what the node expects:
+
+8
+00:00:36,500 --> 00:00:42,650
+the payload each signer signs, the signature, the canonical bytes and the hash.
+
+9
+00:00:42,800 --> 00:00:48,650
+Forty-six of them: calls, deploys, memos with odd characters,
+
+10
+00:00:48,800 --> 00:00:54,700
+big numbers, two signers, session keys.
+
+11
+00:00:55,300 --> 00:01:00,850
+The checker runs the Go client and two versions of the JavaScript client,
+
+12
+00:01:01,000 --> 00:01:05,850
+through both their signing call and their wallet methods,
+
+13
+00:01:06,000 --> 00:01:10,850
+and judges each transaction the way a node does.
+
+14
+00:01:11,000 --> 00:01:17,150
+The Go client passes everything it can express: 44 pass, 2 skip.
+
+15
+00:01:17,300 --> 00:01:23,350
+The old JavaScript release, 3.1.0, diverges on ten vectors.
+
+16
+00:01:23,500 --> 00:01:29,700
+The new one, 4.0.0, fixed most of them, but two still fail.
+
+17
+00:01:30,300 --> 00:01:34,850
+Here's one of them against a real node: the gno.land testnet, Onyx.
+
+18
+00:01:35,000 --> 00:01:39,350
+The same MsgRun, sent twice through the JavaScript wallet.
+
+19
+00:01:39,500 --> 00:01:44,350
+The first passes signature verification. Onyx stops it one step later,
+
+20
+00:01:44,500 --> 00:01:48,850
+because MsgRun there is open only to one allowlisted account.
+
+21
+00:01:49,000 --> 00:01:54,250
+The second sets the package type that gnokey itself sets. Signature verification failed.
+
+22
+00:01:54,400 --> 00:02:01,850
+The client signs that field in protobuf JSON; the node checks amino JSON.
+
+23
+00:02:02,000 --> 00:02:09,700
+Reported upstream as gnolang/gno-js-client#288.
+
+24
+00:02:10,300 --> 00:02:14,450
+The vector set is registered on the testnet by its hash,
+
+25
+00:02:14,600 --> 00:02:18,450
+and each client result is recorded with who submitted it,
+
+26
+00:02:18,600 --> 00:02:22,150
+so a result points at exact inputs. Anyone can submit one.
+
+27
+00:02:22,300 --> 00:02:28,150
+The set page: 46 vectors in 9 groups, each group with its own hash,
+
+28
+00:02:28,300 --> 00:02:34,150
+and the five results recorded against it.
+
+29
+00:02:34,300 --> 00:02:38,650
+This page is rendered on chain by our signdoc package:
+
+30
+00:02:38,800 --> 00:02:43,050
+the exact bytes a wallet signs to submit a result here.
+
+31
+00:02:43,200 --> 00:02:47,700
+The same package is tested with gno test against the vectors.
+
+32
+00:02:48,300 --> 00:02:59,700
+Clone it, run one command, and add your client or wallet with a small adapter.
+
