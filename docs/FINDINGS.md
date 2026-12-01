@@ -42,7 +42,7 @@ Reproduced on a live node with `demo/live-run.mjs` (the same MsgRun through `exe
 
 Workaround for callers: leave `type` unset. A fix in the client would render `type` and `info` as amino JSON (`{"@type": type_url, "value": <decoded value>}`) in `decodeTxMessages`, as it already does for session public keys.
 
-Status: not yet reported upstream. Draft issue below.
+Status: reported upstream as https://github.com/gnolang/gno-js-client/issues/288.
 
 ## Fixed in 4.0.0 (found in 3.1.0)
 
@@ -58,7 +58,7 @@ All three clients produce identical payloads, signatures and canonical bytes for
 
 ---
 
-## Draft issue for gnolang/gno-js-client (not filed)
+## Issue as filed: gnolang/gno-js-client#288
 
 **Title:** Sign document renders `MemPackage.type` as a protobuf Any, so the node refuses the signature
 
