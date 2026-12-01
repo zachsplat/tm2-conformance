@@ -1,0 +1,162 @@
+[
+ {
+  "id": "addpkg/basic",
+  "note": "Deploy a realm with gnomod.toml and one source file, no package type.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "10000000",
+   "gas_fee": "10000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_addpkg",
+    "creator": "$key0",
+    "package": {
+     "name": "hello",
+     "path": "gno.land/r/demo/hello",
+     "files": [
+      {
+       "name": "gnomod.toml",
+       "body": "module = \"gno.land/r/demo/hello\"\ngno = \"0.9\"\n"
+      },
+      {
+       "name": "hello.gno",
+       "body": "package hello\n\nfunc Render(_ string) string { return \"hello\" }\n"
+      }
+     ]
+    },
+    "send": "",
+    "max_deposit": ""
+   }
+  ]
+ },
+ {
+  "id": "addpkg/type-mpuserall",
+  "note": "Deploy as gnokey addpkg does: the package type is set to MPUserAll. The type is an amino interface value.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "10000000",
+   "gas_fee": "10000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_addpkg",
+    "creator": "$key0",
+    "package": {
+     "name": "hello",
+     "path": "gno.land/r/demo/hello",
+     "files": [
+      {
+       "name": "gnomod.toml",
+       "body": "module = \"gno.land/r/demo/hello\"\ngno = \"0.9\"\n"
+      },
+      {
+       "name": "hello.gno",
+       "body": "package hello\n\nfunc Render(_ string) string { return \"hello\" }\n"
+      }
+     ],
+     "type": {
+      "@type": "/gno.MemPackageType",
+      "value": "MPUserAll"
+     }
+    },
+    "send": "",
+    "max_deposit": ""
+   }
+  ]
+ },
+ {
+  "id": "addpkg/deposit",
+  "note": "Deploy with a storage deposit cap.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "10000000",
+   "gas_fee": "10000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_addpkg",
+    "creator": "$key0",
+    "package": {
+     "name": "hello",
+     "path": "gno.land/r/demo/hello",
+     "files": [
+      {
+       "name": "gnomod.toml",
+       "body": "module = \"gno.land/r/demo/hello\"\ngno = \"0.9\"\n"
+      },
+      {
+       "name": "hello.gno",
+       "body": "package hello\n\nfunc Render(_ string) string { return \"hello\" }\n"
+      }
+     ]
+    },
+    "send": "",
+    "max_deposit": "100000000ugnot"
+   }
+  ]
+ },
+ {
+  "id": "addpkg/source-escapes",
+  "note": "Source with tabs, HTML characters, a backtick string and non-ASCII text.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "10000000",
+   "gas_fee": "10000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_addpkg",
+    "creator": "$key0",
+    "package": {
+     "name": "hello",
+     "path": "gno.land/r/demo/hello",
+     "files": [
+      {
+       "name": "gnomod.toml",
+       "body": "module = \"gno.land/r/demo/hello\"\ngno = \"0.9\"\n"
+      },
+      {
+       "name": "hello.gno",
+       "body": "package hello\n\n// Résumé <b> &   😀\nfunc Render(_ string) string {\n\treturn `<a href=\"x\">&</a>`\n}\n"
+      }
+     ]
+    },
+    "send": "",
+    "max_deposit": ""
+   }
+  ]
+ }
+]

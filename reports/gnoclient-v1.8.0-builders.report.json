@@ -1,0 +1,200 @@
+{
+  "client": "gnoclient v1.8.0 (builders)",
+  "set_sha256": "5750641dcf3d9c4be2f28927a84c5f7af44695966f202a0587b5b503934b105e",
+  "counts": {
+    "pass": 44,
+    "skip": 2
+  },
+  "judgements": [
+    {
+      "id": "account/big",
+      "verdict": "pass"
+    },
+    {
+      "id": "account/chain-id",
+      "verdict": "pass"
+    },
+    {
+      "id": "account/zero",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/deposit",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/source-escapes",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/type-mpuserall",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/control-chars",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/empty-string-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/html-in-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/line-separators",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/many-args",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/max-deposit",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/nested-realm",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/no-args",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/quotes-backslash",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/send",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/send-and-deposit-multi",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/unicode-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/big-fee",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/max-gas",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/realm-denom-fee",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/ascii",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/controls",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/emoji",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/html",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/u2028",
+      "verdict": "pass"
+    },
+    {
+      "id": "multi/mixed-types",
+      "verdict": "skip",
+      "notes": [
+        "gnoclient builds one message type per tx"
+      ]
+    },
+    {
+      "id": "multi/two-calls",
+      "verdict": "pass"
+    },
+    {
+      "id": "multi/two-signers",
+      "verdict": "skip",
+      "notes": [
+        "gnoclient builds one message type per tx"
+      ]
+    },
+    {
+      "id": "run/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "run/max-send",
+      "verdict": "pass"
+    },
+    {
+      "id": "run/type-mpuserprod",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/2pow53-plus-1",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/max-int64",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/multi-coin",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/realm-denom",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-ed25519",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-full",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-minimal",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-multisig",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-wildcard",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/revoke",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/revoke-all",
+      "verdict": "pass"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+[
+ {
+  "id": "session/create-minimal",
+  "note": "A session key with no expiry, no allowed paths, no spend limit: the omitempty fields are absent.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_create_session",
+    "creator": "$key0",
+    "session_key": {
+     "@type": "/tm.PubKeySecp256k1",
+     "value": "$pub1"
+    },
+    "expires_at": "0"
+   }
+  ]
+ },
+ {
+  "id": "session/create-full",
+  "note": "Expiry, two allowed paths, a two-coin spend limit and a spend period.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_create_session",
+    "creator": "$key0",
+    "session_key": {
+     "@type": "/tm.PubKeySecp256k1",
+     "value": "$pub1"
+    },
+    "expires_at": "1800000000",
+    "allow_paths": [
+     "vm/exec:gno.land/r/demo/counter",
+     "bank/send"
+    ],
+    "spend_limit": "5atom,1000ugnot",
+    "spend_period": "86400"
+   }
+  ]
+ },
+ {
+  "id": "session/create-wildcard",
+  "note": "Allowed path \"*\".",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_create_session",
+    "creator": "$key0",
+    "session_key": {
+     "@type": "/tm.PubKeySecp256k1",
+     "value": "$pub1"
+    },
+    "expires_at": "1800000000",
+    "allow_paths": [
+     "*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "session/create-ed25519",
+  "note": "An ed25519 session key (the RFC 8032 test key 1).",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_create_session",
+    "creator": "$key0",
+    "session_key": {
+     "@type": "/tm.PubKeyEd25519",
+     "value": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo="
+    },
+    "expires_at": "1800000000",
+    "allow_paths": [
+     "*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "session/create-multisig",
+  "note": "A 2-of-2 multisig session key; amino renders the threshold as a string.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_create_session",
+    "creator": "$key0",
+    "session_key": {
+     "@type": "/tm.PubKeyMultisig",
+     "threshold": "2",
+     "pubkeys": [
+      {
+       "@type": "/tm.PubKeySecp256k1",
+       "value": "$pub0"
+      },
+      {
+       "@type": "/tm.PubKeySecp256k1",
+       "value": "$pub1"
+      }
+     ]
+    },
+    "expires_at": "1800000000",
+    "allow_paths": [
+     "*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "session/revoke",
+  "note": "Revoke one session key.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_revoke_session",
+    "creator": "$key0",
+    "session_key": {
+     "@type": "/tm.PubKeySecp256k1",
+     "value": "$pub1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "session/revoke-all",
+  "note": "Revoke every session key.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "200000",
+   "gas_fee": "200000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/auth.m_revoke_all_sessions",
+    "creator": "$key0"
+   }
+  ]
+ }
+]

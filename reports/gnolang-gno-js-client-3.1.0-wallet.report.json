@@ -1,0 +1,288 @@
+{
+  "client": "@gnolang/gno-js-client 3.1.0 (wallet)",
+  "set_sha256": "5750641dcf3d9c4be2f28927a84c5f7af44695966f202a0587b5b503934b105e",
+  "counts": {
+    "diverge": 9,
+    "pass": 27,
+    "skip": 10
+  },
+  "judgements": [
+    {
+      "id": "account/big",
+      "verdict": "pass"
+    },
+    {
+      "id": "account/chain-id",
+      "verdict": "pass"
+    },
+    {
+      "id": "account/zero",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/deposit",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/source-escapes",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 392 (lengths 591 vs 594): client \"llo\\\\n\\\\n// Résumé \\\\u003cb\\\\u003e \\\\u0026 \\u2028 😀\\\\nfunc Render(_ string) string {\", reference \"llo\\\\n\\\\n// Résumé \\\\u003cb\\\\u003e \\\\u0026 \\\\u2028 😀\\\\nfunc Render(_ string) strin\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 0CBF5E8A0B55114B54AC7814B449D3545D392DE0468F22474DCFB7518C756E16, reference 9B2A413E363DF37B50BE5B0293EBA9CBFFD731CAC09967FEE5F9BA7F98013A20)"
+      ]
+    },
+    {
+      "id": "addpkg/type-mpuserall",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 488 (lengths 576 vs 566): client \"\\\"path\\\":\\\"gno.land/r/demo/hello\\\",\\\"type\\\":{\\\"type_url\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\", reference \"\\\"path\\\":\\\"gno.land/r/demo/hello\\\",\\\"type\\\":{\\\"@type\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\\\"MP\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 06D09DB8B059D6E54A61D0842A55750FCCCEBBC33608103B4E2073CEC5DF172F, reference 4F28678C42A600B1A3A1407F305E044000578D0330B9B9C6D380C5987EAFBC07)"
+      ]
+    },
+    {
+      "id": "call/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/control-chars",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/empty-string-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/html-in-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/line-separators",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 165 (lengths 328 vs 334): client \"\\\"msgs\\\":[{\\\"@type\\\":\\\"/vm.m_call\\\",\\\"args\\\":[\\\"a\\u2028b\\u2029c\\\"],\\\"caller\\\":\\\"g1jg8mtutu9khhfwc4n\", reference \"\\\"msgs\\\":[{\\\"@type\\\":\\\"/vm.m_call\\\",\\\"args\\\":[\\\"a\\\\u2028b\\\\u2029c\\\"],\\\"caller\\\":\\\"g1jg8mtutu9kh\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 0491F89285EDEDCE940004EA7B9FEA54AAB6AB1A21A8EB93C36C89AD9E93E850, reference BF4FC150C0230616F2E1FE21716D77576A95AEA3C25833EFD170265E94CB3992)"
+      ]
+    },
+    {
+      "id": "call/many-args",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/max-deposit",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/nested-realm",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/no-args",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/quotes-backslash",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/send",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/send-and-deposit-multi",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/unicode-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/big-fee",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/max-gas",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/realm-denom-fee",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/ascii",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/controls",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/emoji",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/html",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/u2028",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "multi/mixed-types",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods build one message per tx"
+      ]
+    },
+    {
+      "id": "multi/two-calls",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods build one message per tx"
+      ]
+    },
+    {
+      "id": "multi/two-signers",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods build one message per tx"
+      ]
+    },
+    {
+      "id": "run/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "run/max-send",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 224 (lengths 379 vs 400): client \"muhcpftf0pajdhfvsqf5\\\",\\\"max_deposit\\\":\\\"\\\",\\\"package\\\":{\\\"files\\\":[{\\\"body\\\":\\\"package main\", reference \"muhcpftf0pajdhfvsqf5\\\",\\\"max_deposit\\\":\\\"\\\",\\\"max_send\\\":\\\"10ugnot\\\",\\\"package\\\":{\\\"files\\\":[\"",
+        "broadcast tx is not the vector's tx: at byte 224 (lengths 379 vs 400): client \"muhcpftf0pajdhfvsqf5\\\",\\\"max_deposit\\\":\\\"\\\",\\\"package\\\":{\\\"files\\\":[{\\\"body\\\":\\\"package main\", reference \"muhcpftf0pajdhfvsqf5\\\",\\\"max_deposit\\\":\\\"\\\",\\\"max_send\\\":\\\"10ugnot\\\",\\\"package\\\":{\\\"files\\\":[\""
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 078A15D47E4F03D6EDBE9CBECB2657C4E5A8FCA9CE01C1CA644105079A08E83C, reference 2CE883A444E8EA1AA7030A99C84D5B4C365CB55EC4C708A6DD01FF4D443A8155)"
+      ]
+    },
+    {
+      "id": "run/type-mpuserprod",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 360 (lengths 448 vs 439): client \"gno\\\"}],\\\"name\\\":\\\"main\\\",\\\"path\\\":\\\"\\\",\\\"type\\\":{\\\"type_url\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\", reference \"gno\\\"}],\\\"name\\\":\\\"main\\\",\\\"path\\\":\\\"\\\",\\\"type\\\":{\\\"@type\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\\\"MP\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash A558819AC35256665AD149E6257512223AD315533A488528308C56BD59A6E4D5, reference 9E2F4E01C78ABF2B22C22B4C545137739101D0B6EF67C44AC40426FB5809469C)"
+      ]
+    },
+    {
+      "id": "send/2pow53-plus-1",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take amounts as JS numbers, and this amount is above 2^53"
+      ]
+    },
+    {
+      "id": "send/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/max-int64",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take amounts as JS numbers, and this amount is above 2^53"
+      ]
+    },
+    {
+      "id": "send/multi-coin",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/realm-denom",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-ed25519",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 280 (lengths 423 vs 380): client \"xpires_at\\\":\\\"1800000000\\\",\\\"session_key\\\":{\\\"type_url\\\":\\\"/tm.PubKeyEd25519\\\",\\\"value\\\":\\\"C\", reference \"xpires_at\\\":\\\"1800000000\\\",\\\"session_key\\\":{\\\"@type\\\":\\\"/tm.PubKeyEd25519\\\",\\\"value\\\":\\\"11qY\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 09BD3F75CD44BB81C92AD4E54C81ACB2303C7DF8EDC4563DC08DE900534F58FD, reference 348B254969647E5CFFE68BEA48C13776394DC54BE0C3CDA399C5C4D91525F75A)"
+      ]
+    },
+    {
+      "id": "session/create-full",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-minimal",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 335 (lengths 389 vs 353): client \"BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\\\"},\\\"spend_limit\\\":\\\"\\\",\\\"spend_period\\\":\\\"0\\\"}],\\\"\", reference \"BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\\\"}}],\\\"sequence\\\":\\\"7\\\"}\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 7E8C8999A94F265ECC1A83469204199AB17412C6554C106E20AD0EE3B4F4B7E3, reference 18F8E28DC5584EC69F825A81F80CA4D91925CB709BEA3469A21DDAF75B71D82B)"
+      ]
+    },
+    {
+      "id": "session/create-multisig",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 280 (lengths 540 vs 528): client \"xpires_at\\\":\\\"1800000000\\\",\\\"session_key\\\":{\\\"type_url\\\":\\\"/tm.PubKeyMultisig\\\",\\\"value\\\":\\\"\", reference \"xpires_at\\\":\\\"1800000000\\\",\\\"session_key\\\":{\\\"@type\\\":\\\"/tm.PubKeyMultisig\\\",\\\"pubkeys\\\":[{\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 65EFB5B19E74E4BEFEF1A3FC12F38790845A30FCF4AD1A24C3C152E64B653DA7, reference E4F7118602BA5753CF4A1924DFA671DDC563A71C2457B3AA74DFF9BA2FC0A0AF)"
+      ]
+    },
+    {
+      "id": "session/create-wildcard",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 364 (lengths 418 vs 382): client \"BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\\\"},\\\"spend_limit\\\":\\\"\\\",\\\"spend_period\\\":\\\"0\\\"}],\\\"\", reference \"BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\\\"}}],\\\"sequence\\\":\\\"7\\\"}\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash BFD5DA5883585F0323F44077145F567AA1504522A7105CEBDF061A4B9CF59011, reference 3EA8C0DD36CB7B99C4BB8738A15C932843C32AB104A2E6C7BC491D630671601B)"
+      ]
+    },
+    {
+      "id": "session/revoke",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/revoke-all",
+      "verdict": "pass"
+    }
+  ]
+}

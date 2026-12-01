@@ -1,0 +1,9 @@
+  diverge  addpkg/type-mpuserall       
+           - signer 0 sign payload differs from the reference: at byte 488 (lengths 576 vs 566): client "\"path\":\"gno.land/r/demo/hello\",\"type\":{\"type_url\":\"/gno.MemPackageType\",\"value\":", reference "\"path\":\"gno.land/r/demo/hello\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MP"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: MemPackage.type is signed as protobuf JSON, not amino JSON; see docs/FINDINGS.md #1)
+  diverge  run/type-mpuserprod         
+           - signer 0 sign payload differs from the reference: at byte 360 (lengths 448 vs 439): client "gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"type_url\":\"/gno.MemPackageType\",\"value\":", reference "gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MP"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: MemPackage.type is signed as protobuf JSON, not amino JSON; see docs/FINDINGS.md #1)
+@gnolang/gno-js-client 4.0.0 (sign): 46 vectors: diverge 2, pass 44

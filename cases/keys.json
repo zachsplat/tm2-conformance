@@ -1,0 +1,14 @@
+[
+  {
+    "mnemonic": "source bonus chronic canvas draft south burst lottery vacant surface solve popular case indicate oppose farm nothing bullet exhibit title speed wink action roast",
+    "account": 0,
+    "index": 0,
+    "note": "The public test1 mnemonic from gno's integration tests. Never fund it on a live network."
+  },
+  {
+    "mnemonic": "source bonus chronic canvas draft south burst lottery vacant surface solve popular case indicate oppose farm nothing bullet exhibit title speed wink action roast",
+    "account": 0,
+    "index": 1,
+    "note": "Same public mnemonic, index 1: a second signer for multi-signer vectors."
+  }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "id": "memo/ascii",
+  "note": "A plain memo.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "hello world",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "memo/html",
+  "note": "A memo with <, > and &.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "<script>&</script>",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "memo/u2028",
+  "note": "A memo with U+2028 and U+2029.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "x y z",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "memo/emoji",
+  "note": "A memo with an emoji outside the BMP.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "gm 👋",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "memo/controls",
+  "note": "A memo with control characters.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "a\bb\fc\u0000d",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ }
+]

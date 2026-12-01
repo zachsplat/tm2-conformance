@@ -1,0 +1,3 @@
+  skip     multi/mixed-types            gnoclient builds one message type per tx
+  skip     multi/two-signers            gnoclient builds one message type per tx
+gnoclient v1.8.0 (builders): 46 vectors: pass 44, skip 2

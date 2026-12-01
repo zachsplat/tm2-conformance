@@ -1,0 +1,29 @@
+{
+  "set": "tm2-tx-v1",
+  "reference": "github.com/gnolang/gno@v1.8.0",
+  "vectors": 46,
+  "groups": {
+    "account": 3,
+    "addpkg": 4,
+    "call": 13,
+    "fee": 3,
+    "memo": 5,
+    "multi": 3,
+    "run": 3,
+    "send": 5,
+    "session": 7
+  },
+  "sha256": "5750641dcf3d9c4be2f28927a84c5f7af44695966f202a0587b5b503934b105e",
+  "keys_sha256": "71d841cbfc3b9b54bf351edcada1a7306fa53a87beb58203ffb3fcdd1306dc32",
+  "group_sha256": {
+    "account": "37418efd292092629511c62f359dbf5b7499754a22f4d197fcdd4077d432578e",
+    "addpkg": "2772991a3556ebc6ea5c787eec243941e9a0ae003f0286f83a0aa222e9b4142c",
+    "call": "69e84817b1e7cc3cc332dd13e5ecb5eb4a664f456072f5a5c128e392a51f3b80",
+    "fee": "2f5f94e644d11e72d1f4d15466fbfd6a57bd85439e5d6fee997c4555d09514d7",
+    "memo": "aa65686b4600ca874bdd95638424a055de1d589962fc76509c4a15b492be6be6",
+    "multi": "0351c0be3bf4d714e23d9a54a42e26a98bb5f9f13d3a740bffaa4f11c603af86",
+    "run": "cfaabbd01bd47214e784e21f8f01452e57ca1e3978484ba3f981c52cafa95dad",
+    "send": "c9090ba11ed72364892174d23a6786e73c451aff2922e2914cdda68272b433eb",
+    "session": "baf889aec0ba2c98756b8f84c89b68ef0059291ce625c62068775ad572826553"
+  }
+}

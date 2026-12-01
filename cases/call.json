@@ -1,0 +1,393 @@
+[
+ {
+  "id": "call/basic",
+  "note": "One string argument.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/no-args",
+  "note": "No args: the Go struct marks args omitempty, so the key is absent from the payload.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment"
+   }
+  ]
+ },
+ {
+  "id": "call/empty-string-arg",
+  "note": "One empty-string argument is not the same as no arguments.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     ""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/many-args",
+  "note": "Several arguments, including spaces and JSON-looking text.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Set",
+    "args": [
+     "a b",
+     "{\"k\":1}",
+     "[1,2]",
+     "-1",
+     "3.14"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/send",
+  "note": "Coins sent with the call.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "1000000ugnot",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/max-deposit",
+  "note": "A storage deposit cap.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "5000000ugnot",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/send-and-deposit-multi",
+  "note": "Multi-coin send and deposit.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "3atom,7ugnot",
+    "max_deposit": "1foo,2ugnot",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/html-in-arg",
+  "note": "Go escapes <, > and & in JSON as \\u003c, \\u003e and \\u0026.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "<b>&amp;</b>"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/unicode-arg",
+  "note": "Non-ASCII text in an argument: accents, CJK and an emoji outside the BMP.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "café 日本 😀"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/line-separators",
+  "note": "U+2028 and U+2029, which Go escapes and JavaScript's JSON.stringify does not.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "a b c"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/control-chars",
+  "note": "Control characters, each with a different JSON escape: \\b \\f \\n \\r \\t, U+0001, U+001F and DEL.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "\b\f\n\r\t\u0001\u001f"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/quotes-backslash",
+  "note": "Quote and backslash.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "say \"hi\" \\ bye"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call/nested-realm",
+  "note": "A deep realm path with digits and underscores.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/tools_2/v1",
+    "func": "Do_It2",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ }
+]

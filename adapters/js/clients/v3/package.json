@@ -1,0 +1,9 @@
+{
+  "name": "tm2-conformance-js-clients-v3",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gnolang/gno-js-client": "3.1.0",
+    "@gnolang/tm2-js-client": "3.3.0"
+  }
+}

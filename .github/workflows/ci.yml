@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly, to notice when a client release changes a result
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.9"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Vectors rebuild byte for byte from the cases
+        run: |
+          ./run.sh gen
+          git diff --exit-code vectors gno/p/signdoc/vectors_test.gno
+      - name: Go tests
+        run: go test ./...
+      - name: Clients against the vectors
+        run: ./run.sh check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: reports/
+
+  gno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.9"
+      - name: Install gno v1.8.0
+        run: go install github.com/gnolang/gno/gnovm/cmd/gno@v1.8.0
+      - name: gno test (signdoc package against the vectors, registry realm)
+        run: ./run.sh gno

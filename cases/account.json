@@ -1,0 +1,92 @@
+[
+ {
+  "id": "account/zero",
+  "note": "Account number and sequence 0, as for genesis transactions and the first account.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "0",
+    "sequence": "0"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "account/big",
+  "note": "Account number and sequence beyond 2^53.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "9007199254740993",
+    "sequence": "18446744073709551615"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "account/chain-id",
+  "note": "Another chain ID, with characters a node allows.",
+  "chain_id": "dev.local-1_x",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ }
+]

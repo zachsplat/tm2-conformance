@@ -1,0 +1,127 @@
+[
+ {
+  "id": "send/basic",
+  "note": "A plain transfer of one coin.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key0",
+    "to_address": "$key1",
+    "amount": "1000ugnot"
+   }
+  ]
+ },
+ {
+  "id": "send/multi-coin",
+  "note": "Two denominations, sorted as the chain requires.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key0",
+    "to_address": "$key1",
+    "amount": "5atom,1000ugnot"
+   }
+  ]
+ },
+ {
+  "id": "send/max-int64",
+  "note": "Amount at the int64 limit; does not fit in a JS number.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key0",
+    "to_address": "$key1",
+    "amount": "9223372036854775807ugnot"
+   }
+  ]
+ },
+ {
+  "id": "send/2pow53-plus-1",
+  "note": "Amount 2^53+1, the first integer a float64 cannot hold.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key0",
+    "to_address": "$key1",
+    "amount": "9007199254740993ugnot"
+   }
+  ]
+ },
+ {
+  "id": "send/realm-denom",
+  "note": "A realm-issued denom with slashes and a colon, as minted by banker.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key0",
+    "to_address": "$key1",
+    "amount": "12/gno.land/r/demo/defi/foo20:foo"
+   }
+  ]
+ }
+]

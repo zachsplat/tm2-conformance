@@ -1,0 +1,136 @@
+[
+ {
+  "id": "multi/two-calls",
+  "note": "Two messages from the same signer: one signature.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Decrement",
+    "args": [
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "multi/two-signers",
+  "note": "Messages from two signers: two signatures, in the order the signers first appear.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   },
+   {
+    "key": 1,
+    "account_number": "43",
+    "sequence": "0"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "2000000",
+   "gas_fee": "1000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key1",
+    "to_address": "$key0",
+    "amount": "1ugnot"
+   }
+  ]
+ },
+ {
+  "id": "multi/mixed-types",
+  "note": "A send, a call and a run in one tx.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "5000000",
+   "gas_fee": "5000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "$key0",
+    "to_address": "$key1",
+    "amount": "1000ugnot"
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "@type": "/vm.m_run",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "package": {
+     "name": "main",
+     "path": "",
+     "files": [
+      {
+       "name": "main.gno",
+       "body": "package main\n\nfunc main() {\n\tprintln(\"hi\")\n}\n"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

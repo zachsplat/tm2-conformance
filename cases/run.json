@@ -1,0 +1,112 @@
+[
+ {
+  "id": "run/basic",
+  "note": "MsgRun with a main package and no max_send: the key is omitted.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "5000000",
+   "gas_fee": "5000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_run",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "package": {
+     "name": "main",
+     "path": "",
+     "files": [
+      {
+       "name": "main.gno",
+       "body": "package main\n\nfunc main() {\n\tprintln(\"hi\")\n}\n"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "run/max-send",
+  "note": "MsgRun with max_send set.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "5000000",
+   "gas_fee": "5000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_run",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "package": {
+     "name": "main",
+     "path": "",
+     "files": [
+      {
+       "name": "main.gno",
+       "body": "package main\n\nfunc main() {\n\tprintln(\"hi\")\n}\n"
+      }
+     ]
+    },
+    "max_send": "10ugnot"
+   }
+  ]
+ },
+ {
+  "id": "run/type-mpuserprod",
+  "note": "MsgRun as gnokey run builds it: the package type is set to MPUserProd.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "5000000",
+   "gas_fee": "5000000ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_run",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "package": {
+     "name": "main",
+     "path": "",
+     "files": [
+      {
+       "name": "main.gno",
+       "body": "package main\n\nfunc main() {\n\tprintln(\"hi\")\n}\n"
+      }
+     ],
+     "type": {
+      "@type": "/gno.MemPackageType",
+      "value": "MPUserProd"
+     }
+    }
+   }
+  ]
+ }
+]

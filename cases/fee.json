@@ -1,0 +1,92 @@
+[
+ {
+  "id": "fee/max-gas",
+  "note": "gas_wanted at the node's limit, 2^60 - 1.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "1152921504606846975",
+   "gas_fee": "1ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fee/big-fee",
+  "note": "A fee amount beyond 2^53.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "100000",
+   "gas_fee": "9007199254740993ugnot"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fee/realm-denom-fee",
+  "note": "Fee paid in a denom with a slash.",
+  "chain_id": "onyx-1",
+  "signers": [
+   {
+    "key": 0,
+    "account_number": "42",
+    "sequence": "7"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "100000",
+   "gas_fee": "1/gno.land/r/demo/foo:bar"
+  },
+  "memo": "",
+  "msgs": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "$key0",
+    "send": "",
+    "max_deposit": "",
+    "pkg_path": "gno.land/r/demo/counter",
+    "func": "Increment",
+    "args": [
+     "1"
+    ]
+   }
+  ]
+ }
+]

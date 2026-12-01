@@ -1,0 +1,19 @@
+  diverge  addpkg/type-mpuserall       
+           - signer 0 sign payload differs from the reference: at byte 488 (lengths 576 vs 566): client "\"path\":\"gno.land/r/demo/hello\",\"type\":{\"type_url\":\"/gno.MemPackageType\",\"value\":", reference "\"path\":\"gno.land/r/demo/hello\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MP"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: MemPackage.type is signed as protobuf JSON, not amino JSON; see docs/FINDINGS.md #1)
+  skip     memo/ascii                   the wallet methods take no memo
+  skip     memo/controls                the wallet methods take no memo
+  skip     memo/emoji                   the wallet methods take no memo
+  skip     memo/html                    the wallet methods take no memo
+  skip     memo/u2028                   the wallet methods take no memo
+  skip     multi/mixed-types            the wallet methods build one message per tx
+  skip     multi/two-calls              the wallet methods build one message per tx
+  skip     multi/two-signers            the wallet methods build one message per tx
+  diverge  run/type-mpuserprod         
+           - signer 0 sign payload differs from the reference: at byte 360 (lengths 448 vs 439): client "gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"type_url\":\"/gno.MemPackageType\",\"value\":", reference "gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MP"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: MemPackage.type is signed as protobuf JSON, not amino JSON; see docs/FINDINGS.md #1)
+  skip     send/2pow53-plus-1           the wallet methods take amounts as JS numbers, and this amount is above 2^53
+  skip     send/max-int64               the wallet methods take amounts as JS numbers, and this amount is above 2^53
+@gnolang/gno-js-client 4.0.0 (wallet): 46 vectors: diverge 2, pass 34, skip 10

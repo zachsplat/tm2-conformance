@@ -1,0 +1,239 @@
+{
+  "client": "@gnolang/gno-js-client 4.0.0 (wallet)",
+  "set_sha256": "5750641dcf3d9c4be2f28927a84c5f7af44695966f202a0587b5b503934b105e",
+  "counts": {
+    "diverge": 2,
+    "pass": 34,
+    "skip": 10
+  },
+  "judgements": [
+    {
+      "id": "account/big",
+      "verdict": "pass"
+    },
+    {
+      "id": "account/chain-id",
+      "verdict": "pass"
+    },
+    {
+      "id": "account/zero",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/deposit",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/source-escapes",
+      "verdict": "pass"
+    },
+    {
+      "id": "addpkg/type-mpuserall",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 488 (lengths 576 vs 566): client \"\\\"path\\\":\\\"gno.land/r/demo/hello\\\",\\\"type\\\":{\\\"type_url\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\", reference \"\\\"path\\\":\\\"gno.land/r/demo/hello\\\",\\\"type\\\":{\\\"@type\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\\\"MP\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash 06D09DB8B059D6E54A61D0842A55750FCCCEBBC33608103B4E2073CEC5DF172F, reference 4F28678C42A600B1A3A1407F305E044000578D0330B9B9C6D380C5987EAFBC07)"
+      ]
+    },
+    {
+      "id": "call/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/control-chars",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/empty-string-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/html-in-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/line-separators",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/many-args",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/max-deposit",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/nested-realm",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/no-args",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/quotes-backslash",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/send",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/send-and-deposit-multi",
+      "verdict": "pass"
+    },
+    {
+      "id": "call/unicode-arg",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/big-fee",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/max-gas",
+      "verdict": "pass"
+    },
+    {
+      "id": "fee/realm-denom-fee",
+      "verdict": "pass"
+    },
+    {
+      "id": "memo/ascii",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/controls",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/emoji",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/html",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "memo/u2028",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take no memo"
+      ]
+    },
+    {
+      "id": "multi/mixed-types",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods build one message per tx"
+      ]
+    },
+    {
+      "id": "multi/two-calls",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods build one message per tx"
+      ]
+    },
+    {
+      "id": "multi/two-signers",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods build one message per tx"
+      ]
+    },
+    {
+      "id": "run/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "run/max-send",
+      "verdict": "pass"
+    },
+    {
+      "id": "run/type-mpuserprod",
+      "verdict": "diverge",
+      "problems": [
+        "signer 0 sign payload differs from the reference: at byte 360 (lengths 448 vs 439): client \"gno\\\"}],\\\"name\\\":\\\"main\\\",\\\"path\\\":\\\"\\\",\\\"type\\\":{\\\"type_url\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\", reference \"gno\\\"}],\\\"name\\\":\\\"main\\\",\\\"path\\\":\\\"\\\",\\\"type\\\":{\\\"@type\\\":\\\"/gno.MemPackageType\\\",\\\"value\\\":\\\"MP\"",
+        "signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)"
+      ],
+      "notes": [
+        "tx bytes differ from the reference encoding (hash A558819AC35256665AD149E6257512223AD315533A488528308C56BD59A6E4D5, reference 9E2F4E01C78ABF2B22C22B4C545137739101D0B6EF67C44AC40426FB5809469C)"
+      ]
+    },
+    {
+      "id": "send/2pow53-plus-1",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take amounts as JS numbers, and this amount is above 2^53"
+      ]
+    },
+    {
+      "id": "send/basic",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/max-int64",
+      "verdict": "skip",
+      "notes": [
+        "the wallet methods take amounts as JS numbers, and this amount is above 2^53"
+      ]
+    },
+    {
+      "id": "send/multi-coin",
+      "verdict": "pass"
+    },
+    {
+      "id": "send/realm-denom",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-ed25519",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-full",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-minimal",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-multisig",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/create-wildcard",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/revoke",
+      "verdict": "pass"
+    },
+    {
+      "id": "session/revoke-all",
+      "verdict": "pass"
+    }
+  ]
+}

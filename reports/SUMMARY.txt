@@ -1,0 +1,5 @@
+gnoclient v1.8.0 (builders): 46 vectors: pass 44, skip 2  results sha256 927537c844ddc8e4d74727c97fe93780976b08131cf4bb6aaf54efe15ed95123
+@gnolang/gno-js-client 4.0.0 (sign): 46 vectors: diverge 2, pass 44  results sha256 8cd8513dc726a9c65eefd1ce8f427924a48e258a102bccc1efa9cbfbca4ba96b
+@gnolang/gno-js-client 4.0.0 (wallet): 46 vectors: diverge 2, pass 34, skip 10  results sha256 96648e9748d3822a6a6c70baa9c8de6d77a53e9d1c4f0075a7dfb5d36b2dc589
+@gnolang/gno-js-client 3.1.0 (sign): 46 vectors: diverge 10, pass 36  results sha256 8f55cdef1803341c96f66083446629e8161ac1d23c053dd2365fb773497d7e67
+@gnolang/gno-js-client 3.1.0 (wallet): 46 vectors: diverge 9, pass 27, skip 10  results sha256 f369b678b1b4e0cc5b2a2dd0a7457641ae5ce4433a282e758a1f6aa3d63266a1

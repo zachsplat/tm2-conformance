@@ -1,0 +1,47 @@
+  diverge  addpkg/source-escapes       
+           - signer 0 sign payload differs from the reference: at byte 392 (lengths 591 vs 594): client "llo\\n\\n// Résumé \\u003cb\\u003e \\u0026 \u2028 😀\\nfunc Render(_ string) string {", reference "llo\\n\\n// Résumé \\u003cb\\u003e \\u0026 \\u2028 😀\\nfunc Render(_ string) strin"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: U+2028/U+2029 not escaped; fixed in 4.0.0)
+  diverge  addpkg/type-mpuserall       
+           - signer 0 sign payload differs from the reference: at byte 488 (lengths 576 vs 566): client "\"path\":\"gno.land/r/demo/hello\",\"type\":{\"type_url\":\"/gno.MemPackageType\",\"value\":", reference "\"path\":\"gno.land/r/demo/hello\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MP"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: as in 4.0.0; see docs/FINDINGS.md #1)
+  diverge  call/line-separators        
+           - signer 0 sign payload differs from the reference: at byte 165 (lengths 328 vs 334): client "\"msgs\":[{\"@type\":\"/vm.m_call\",\"args\":[\"a\u2028b\u2029c\"],\"caller\":\"g1jg8mtutu9khhfwc4n", reference "\"msgs\":[{\"@type\":\"/vm.m_call\",\"args\":[\"a\\u2028b\\u2029c\"],\"caller\":\"g1jg8mtutu9kh"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: U+2028/U+2029 not escaped; fixed in 4.0.0)
+  skip     memo/ascii                   the wallet methods take no memo
+  skip     memo/controls                the wallet methods take no memo
+  skip     memo/emoji                   the wallet methods take no memo
+  skip     memo/html                    the wallet methods take no memo
+  skip     memo/u2028                   the wallet methods take no memo
+  skip     multi/mixed-types            the wallet methods build one message per tx
+  skip     multi/two-calls              the wallet methods build one message per tx
+  skip     multi/two-signers            the wallet methods build one message per tx
+  diverge  run/max-send                
+           - signer 0 sign payload differs from the reference: at byte 224 (lengths 379 vs 400): client "muhcpftf0pajdhfvsqf5\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package main", reference "muhcpftf0pajdhfvsqf5\",\"max_deposit\":\"\",\"max_send\":\"10ugnot\",\"package\":{\"files\":["
+           - broadcast tx is not the vector's tx: at byte 224 (lengths 379 vs 400): client "muhcpftf0pajdhfvsqf5\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package main", reference "muhcpftf0pajdhfvsqf5\",\"max_deposit\":\"\",\"max_send\":\"10ugnot\",\"package\":{\"files\":["
+           diverge (known: MsgRun.max_send not supported; added in 4.0.0)
+  diverge  run/type-mpuserprod         
+           - signer 0 sign payload differs from the reference: at byte 360 (lengths 448 vs 439): client "gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"type_url\":\"/gno.MemPackageType\",\"value\":", reference "gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MP"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: as in 4.0.0; see docs/FINDINGS.md #1)
+  skip     send/2pow53-plus-1           the wallet methods take amounts as JS numbers, and this amount is above 2^53
+  skip     send/max-int64               the wallet methods take amounts as JS numbers, and this amount is above 2^53
+  diverge  session/create-ed25519      
+           - signer 0 sign payload differs from the reference: at byte 280 (lengths 423 vs 380): client "xpires_at\":\"1800000000\",\"session_key\":{\"type_url\":\"/tm.PubKeyEd25519\",\"value\":\"C", reference "xpires_at\":\"1800000000\",\"session_key\":{\"@type\":\"/tm.PubKeyEd25519\",\"value\":\"11qY"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: session key signed as protobuf JSON; fixed in 4.0.0)
+  diverge  session/create-minimal      
+           - signer 0 sign payload differs from the reference: at byte 335 (lengths 389 vs 353): client "BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\"},\"spend_limit\":\"\",\"spend_period\":\"0\"}],\"", reference "BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\"}}],\"sequence\":\"7\"}"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: empty optional session fields signed instead of omitted; fixed in 4.0.0)
+  diverge  session/create-multisig     
+           - signer 0 sign payload differs from the reference: at byte 280 (lengths 540 vs 528): client "xpires_at\":\"1800000000\",\"session_key\":{\"type_url\":\"/tm.PubKeyMultisig\",\"value\":\"", reference "xpires_at\":\"1800000000\",\"session_key\":{\"@type\":\"/tm.PubKeyMultisig\",\"pubkeys\":[{"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: session key signed as protobuf JSON; fixed in 4.0.0)
+  diverge  session/create-wildcard     
+           - signer 0 sign payload differs from the reference: at byte 364 (lengths 418 vs 382): client "BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\"},\"spend_limit\":\"\",\"spend_period\":\"0\"}],\"", reference "BhCNiXMgeopMseJTFgTUwWKdw1TibC+g1lyO3E\"}}],\"sequence\":\"7\"}"
+           - signature 0 does not verify against the tx the node decodes (node refuses: unauthorized)
+           diverge (known: empty optional session fields signed instead of omitted; fixed in 4.0.0)
+@gnolang/gno-js-client 3.1.0 (wallet): 46 vectors: diverge 9, pass 27, skip 10
