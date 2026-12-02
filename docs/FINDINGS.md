@@ -44,7 +44,7 @@ On the Onyx testnet only allowlisted addresses may send MsgRun (`gnokey query pa
 
 Workaround for callers: leave `type` unset. A fix in the client would render `type` and `info` as amino JSON (`{"@type": type_url, "value": <decoded value>}`) in `decodeTxMessages`, as it already does for session public keys.
 
-Status: reported upstream as https://github.com/gnolang/gno-js-client/issues/288.
+Status: reported upstream as https://github.com/gnolang/gno-js-client/issues/288, with a fix proposed in https://github.com/gnolang/gno-js-client/pull/289 (with the fix, both vectors pass in sign and wallet modes).
 
 ## Fixed in 4.0.0 (found in 3.1.0)
 
